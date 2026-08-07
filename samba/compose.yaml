@@ -1,0 +1,26 @@
+services:
+  samba:
+    image: dperson/samba
+    container_name: samba
+    environment:
+      TZ: "Europe/Paris"
+    ports:
+      - "445:445"
+      - "139:139"
+    volumes:
+      - samba_data:/var/lib/samba
+      - samba_config:/etc/samba
+      - samba_shares:/srv/samba
+    networks:
+      - annuaire
+    command: >
+      -s "Commun;/srv/samba/commun;yes;no;no;alice.martin"
+      -u "alice.martin;Test1234"
+
+volumes:
+  samba_data:
+  samba_config:
+  samba_shares:
+
+networks:
+  annuaire:
