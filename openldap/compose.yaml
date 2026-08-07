@@ -1,0 +1,26 @@
+services:
+  openldap:
+    image: osixia/openldap:2.6.10-alpha
+    container_name: openldap
+    hostname: ldap.embedded.local
+    restart: unless-stopped
+    environment:
+      OPENLDAP_BOOTSTRAP_ORGANIZATION: "${OPENLDAP_BOOTSTRAP_ORGANIZATION}"
+      OPENLDAP_BOOTSTRAP_SUFFIX: "${OPENLDAP_BOOTSTRAP_SUFFIX}"
+      OPENLDAP_BOOTSTRAP_TLS: "${OPENLDAP_BOOTSTRAP_TLS}"
+      OPENLDAP_BOOTSTRAP_CONFIG_ROOT_PASSWORD_HASHED: "${OPENLDAP_BOOTSTRAP_CONFIG_ROOT_PASSWORD_HASHED}"
+      OPENLDAP_BOOTSTRAP_DATA_ROOT_PASSWORD_HASHED: "${OPENLDAP_BOOTSTRAP_DATA_ROOT_PASSWORD_HASHED}"
+      OPENLDAP_BOOTSTRAP_SCHEMAS: "core.ldif cosine.ldif inetorgperson.ldif rfc2307bis.ldif samba.ldif"
+      OPENLDAP_CUSTOM_SCHEMAS_DIR: /container/services/openldap/assets/schema
+    ports:
+      - "389:3890"
+    volumes:
+      - ldap_data:/var/lib/openldap/openldap-data
+      - ldap_config:/etc/openldap/slapd.d
+      - ldap_backups:/var/lib/openldap/openldap-backups
+      - ../samba-ldap/schema:/container/services/openldap/assets/schema:ro
+
+volumes:
+  ldap_data:
+  ldap_config:
+  ldap_backups:
