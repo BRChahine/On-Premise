@@ -1,0 +1,16 @@
+hosts = openldap:3890
+
+dn = cn=admin,dc=alpesnet,dc=local
+dnpass = voiture
+
+ldap_version = 3
+
+base = ou=people,dc=alpesnet,dc=local
+
+scope = subtree
+
+auth_bind = yes
+
+pass_filter = (&(objectClass=inetOrgPerson)(uid=%n))
+
+user_filter = (&(objectClass=inetOrgPerson)(uid=%n))

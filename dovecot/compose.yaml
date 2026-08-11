@@ -1,0 +1,25 @@
+services:
+  dovecot:
+    build: .
+    container_name: dovecot
+    hostname: mail.alpesnet.local
+
+    ports:
+      - "1143:143"
+
+    volumes:
+      - ./config/dovecot.conf:/etc/dovecot/dovecot.conf:ro
+      - ./config/dovecot-ldap.conf.ext:/etc/dovecot/dovecot-ldap.conf.ext:ro
+      - maildata:/var/mail/vhosts
+
+    restart: unless-stopped
+
+    networks:
+      - openldap_default
+
+networks:
+  openldap_default:
+    external: true
+
+volumes:
+  maildata:
